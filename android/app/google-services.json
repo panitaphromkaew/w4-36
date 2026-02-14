@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "591090612761",
+    "project_id": "w4-panita",
+    "storage_bucket": "w4-panita.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:591090612761:android:3c172364cd3da84e6a0888",
+        "android_client_info": {
+          "package_name": "com.example.w4_36_panita"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3zFtNlyMREwWFnf3ZTFHHBEh2_BNlB6A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

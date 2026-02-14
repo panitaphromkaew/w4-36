@@ -1,0 +1,75 @@
+
+import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, TargetPlatform;
+
+/// Default [FirebaseOptions] for use with your Firebase apps.
+///
+/// Example:
+///
+
+/// import 'firebase_options.dart';
+/// // ...
+/// await Firebase.initializeApp(
+///   options: DefaultFirebaseOptions.currentPlatform,
+/// );
+///
+
+class DefaultFirebaseOptions { //สร้างคลาสชื่อ ใช้เก็บค่าการตั้งค่าไฟรืเบสของแต่ละแพลตฟอร์ม
+  static FirebaseOptions get currentPlatform { // เรียกใช้ได้เลยโดยไม่ต้องสร้างออปเจค หน้าที่คืนค่าไฟร์เบสออปชันของแต่ละแพลตฟอร์ม
+    if (kIsWeb) { // ตรวจสอบรันบนเว็บ
+      return web; // ถ้าเป็นเว็บให้ใช้ค่า ไฟร์เบสของเว็บ
+    }
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android://ตรวจสอบว่ารันแอปบนแพลตฟอร์มอะไร
+        return android;
+      case TargetPlatform.iOS: //ถ้าเป็นไอโอเอส ใช้ไฟร์เบสของไอโอเอส
+        return ios;
+      case TargetPlatform.macOS:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for macos - '
+              'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      case TargetPlatform.windows:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+              'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      case TargetPlatform.linux:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for linux - '
+              'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      default:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions are not supported for this platform.',
+        );
+    }
+  }
+
+  static const FirebaseOptions web = FirebaseOptions( //สร้างตัวแปรสเตติค คอนท์ สำหรับไฟร์เบสของเว็บ
+    apiKey: 'AIzaSyDxqmDpEHnFbB4PHtzXVrW7kiTjaksvOW4', // กุญแจ เอพีไอ สำหรับเชื่อมต่อไฟร์เบส
+    appId: '1:932259841226:web:4521d9a0ca7b36218e6033', //รหัสแอปไฟร์เบส
+    messagingSenderId: '932259841226', //รหัสผู้ส่งข้อวาม
+    projectId: 'w4-panita',
+    authDomain: 'w4-panita.firebaseapp.com',
+    storageBucket: 'w4-panita.firebasestorage.app',
+  );
+
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'AIzaSyDa_CsWlUamDlWt_1rf_X9P2jsidI5F4sg',
+    appId: '1:932259841226:android:9f57c7110974f7098e6033',
+    messagingSenderId: '932259841226',
+    projectId: 'w4-panita',
+    storageBucket: 'w4-panita.firebasestorage.app',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyCzcapneyde3B5Nw7MuTIvSugfD2i6WMcQ',
+    appId: '1:932259841226:ios:d1b1acd38e443e558e6033',
+    messagingSenderId: '932259841226',
+    projectId: 'w4-panita',
+    storageBucket: 'w4-panita.firebasestorage.app',
+    iosBundleId: 'com.example.w436Panita',
+  );
+}
